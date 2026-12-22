@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Application {
+  id            String   @id @default(cuid())
+  discordUserId String
+  sellerKey     String
+  name          String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([discordUserId, sellerKey])
+  @@index([discordUserId])
+}
+
+model ActiveApplication {
+  discordUserId String   @id
+  sellerKey     String
+  updatedAt     DateTime @updatedAt
+}
+
+model LicenseMask {
+  discordUserId String
+  sellerKey     String
+  mask          String
+  updatedAt     DateTime @updatedAt
+
+  @@id([discordUserId, sellerKey])
+}

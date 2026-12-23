@@ -27,7 +27,7 @@ export async function resolveSeller(interaction: RepliableInteraction): Promise<
       embeds: [
         errEmbed(
           "No Active Application",
-          "No seller key is currently selected. Run `/seller add` to add one or `/seller select` to switch.",
+          "No seller key is currently selected. Run `/seller add` to add one or `/select-application` to switch.",
         ),
       ],
     });

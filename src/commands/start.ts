@@ -21,14 +21,14 @@ export async function execute(interaction: Parameters<Command["execute"]>[0]): P
       ? "You have no applications saved yet. Run `/seller add` to add your first seller key."
       : activeApp
         ? `Managing **${applications.length}** application(s). Active: **${activeApp.name}** (\`${activeApp.sellerKey.slice(0, 6)}...\`).`
-        : `Managing **${applications.length}** application(s). No active app selected — run \`/seller select\`.`;
+        : `Managing **${applications.length}** application(s). No active app selected — run \`/select-application\`.`;
 
   await respond(interaction, {
     embeds: [
       infoEmbed("EpicAuth Seller Bot", statusLine).addFields(
         {
           name: "Seller Keys",
-          value: "`/seller add`, `/seller select`, `/seller list`, `/seller rename`, `/seller remove`",
+          value: "`/seller add`, `/select-application`, `/seller list`, `/seller rename`, `/seller remove`",
         },
         {
           name: "App & Licenses",

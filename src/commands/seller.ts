@@ -18,7 +18,6 @@ export const data = new SlashCommandBuilder()
       .addStringOption((opt) => opt.setName("name").setDescription("Local label for this application").setRequired(true))
       .addStringOption((opt) => opt.setName("key").setDescription("Your EpicAuth seller key").setRequired(true)),
   )
-  .addSubcommand((sub) => sub.setName("select").setDescription("Switch your active application"))
   .addSubcommand((sub) => sub.setName("list").setDescription("List all your saved applications"))
   .addSubcommand((sub) =>
     sub
@@ -100,14 +99,14 @@ export async function execute(interaction: ChatInputCommandInteraction): Promise
     return;
   }
 
-  if (sub === "select" || sub === "remove") {
-    await showApplicationButtons(interaction, "seller", sub);
+  if (sub === "remove") {
+    await showApplicationButtons(interaction, "seller", "remove");
   }
 }
 
 export async function handleButton(interaction: ButtonInteraction): Promise<void> {
   const [, action, appId] = interaction.customId.split(":");
-  if ((action === "select" || action === "remove") && appId) {
-    await handleApplicationButton(interaction, action, appId);
+  if (action === "remove" && appId) {
+    await handleApplicationButton(interaction, "remove", appId);
   }
 }

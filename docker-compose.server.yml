@@ -9,6 +9,7 @@ services:
       DISCORD_TOKEN: ${DISCORD_TOKEN:?DISCORD_TOKEN is required - add it in the stack environment variables}
       DISCORD_CLIENT_ID: ${DISCORD_CLIENT_ID:?DISCORD_CLIENT_ID is required - add it in the stack environment variables}
       DISCORD_GUILD_ID: ${DISCORD_GUILD_ID:-}
+      EPICAUTH_API_URL: ${EPICAUTH_API_URL:-https://epicauth.cc/api}
       # Keep this literal. It must be an absolute path on the volume, not the
       # relative path used locally in .env.
       DATABASE_URL: file:/data/epicauth.db
